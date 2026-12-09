@@ -314,7 +314,7 @@
 
     document.querySelectorAll('input[type="url"]').forEach((input) => {
       if (input.value && !input.checkValidity()) {
-        errors.push({ msg: `Adresse invalide : « ${input.value} » (elle doit commencer par https://).`, node: input });
+        errors.push({ msg: `Adresse invalide : « ${input.value} » (elle doit commencer par https:// ou mailto:).`, node: input });
       }
     });
     return errors;
@@ -396,7 +396,11 @@
     } else {
       const long = TEXTAREA_KEYS.has(parentKey) || String(value).length > 90 || pat === 'meta.description';
       const attrs = { oninput: (e) => set(e.target.value) };
-      if (URL_KEYS.has(key)) Object.assign(attrs, { type: 'url', placeholder: 'https://…', pattern: 'https?://.+' });
+      if (URL_KEYS.has(key)) {
+        Object.assign(attrs, key === 'url'
+          ? { type: 'url', placeholder: 'https://… ou mailto:…', pattern: '(https?://|mailto:).+' }
+          : { type: 'url', placeholder: 'https://…', pattern: 'https?://.+' });
+      }
       if (inList) attrs['aria-label'] = labelFor(parentKey);
       control = long
         ? el('textarea', { ...attrs, rows: Math.min(8, Math.max(3, Math.ceil(String(value).length / 80))) })
