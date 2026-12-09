@@ -12,10 +12,26 @@ DATA_DIR="$ROOT_DIR/data"
 OUTPUT_JSON="$DATA_DIR/frames.json"
 
 FPS=24
-WIDTH_DESKTOP=1920
-WIDTH_MOBILE=960
-QUALITY=75
-SCENES=("hero" "about" "skills" "contact")
+WIDTH_DESKTOP=1280   # largeur des vidéos sources (inutile d'agrandir)
+WIDTH_MOBILE=720
+QUALITY=72
+# Ordre des scènes = ordre des sections du site
+SCENES=("hero" "about" "walk" "skills" "missions" "parcours" "contact")
+
+# Filigranes à masquer (vidéos générées avec CapCut) : "scene=x:y:largeur:hauteur"
+# Coordonnées en pixels sur la vidéo source 1280x720.
+DELOGO=("hero=12:14:132:38")
+
+delogo_filter() {
+  local scene="$1"
+  for entry in "${DELOGO[@]}"; do
+    if [[ "${entry%%=*}" == "$scene" ]]; then
+      IFS=: read -r x y w h <<< "${entry#*=}"
+      echo "delogo=x=${x}:y=${y}:w=${w}:h=${h},"
+      return
+    fi
+  done
+}
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
   echo "Erreur : ffmpeg n'est pas installé ou introuvable dans le PATH." >&2
@@ -42,15 +58,17 @@ for scene in "${SCENES[@]}"; do
   rm -rf "$scene_dir"
   mkdir -p "$scene_dir" "$mobile_dir"
 
+  pre="$(delogo_filter "$scene")"
+
   echo "🎬 Extraction desktop (${WIDTH_DESKTOP}px) : $video_file -> $scene_dir"
-  ffmpeg -y -loglevel warning -i "$video_file" \
-    -vf "fps=${FPS},scale=${WIDTH_DESKTOP}:-2:flags=lanczos" \
+  ffmpeg -nostdin -y -loglevel warning -i "$video_file" \
+    -vf "${pre}fps=${FPS},scale=${WIDTH_DESKTOP}:-2:flags=lanczos" \
     -c:v libwebp -quality "${QUALITY}" -preset picture -an \
     "$scene_dir/%04d.webp"
 
   echo "📱 Extraction mobile (${WIDTH_MOBILE}px) : $video_file -> $mobile_dir"
-  ffmpeg -y -loglevel warning -i "$video_file" \
-    -vf "fps=${FPS},scale=${WIDTH_MOBILE}:-2:flags=lanczos" \
+  ffmpeg -nostdin -y -loglevel warning -i "$video_file" \
+    -vf "${pre}fps=${FPS},scale=${WIDTH_MOBILE}:-2:flags=lanczos" \
     -c:v libwebp -quality "${QUALITY}" -preset picture -an \
     "$mobile_dir/%04d.webp"
 
