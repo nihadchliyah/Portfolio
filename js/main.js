@@ -283,8 +283,10 @@
     });
 
     const githubLink = $('#modal-mission-github');
-    githubLink.href = mission.github;
+    githubLink.href = mission.github || '#';
     githubLink.textContent = missionsData.modalActionLabel || 'VOIR SUR GITHUB';
+    // Pas de bouton GitHub pour un projet dont le dépôt est privé.
+    githubLink.style.display = mission.github ? '' : 'none';
 
     $('#modal-close-action').textContent = missionsData.modalCloseLabel || 'FERMER LE BRIEFING';
 
