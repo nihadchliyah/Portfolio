@@ -1,0 +1,211 @@
+# Back-office en ligne (Decap CMS) — https://decapcms.org/docs/
+# Chaque enregistrement crée un commit sur GitHub, ce qui redéploie le site.
+
+backend:
+  name: github
+  repo: VOTRE-COMPTE-GITHUB/VOTRE-DEPOT # ← à remplacer après avoir publié le dépôt
+  branch: main
+  commit_messages:
+    update: "content: mise à jour depuis le back-office"
+  # Sur Vercel ou GitHub Pages, GitHub a besoin d'un fournisseur OAuth :
+  # décommentez la ligne suivante après avoir configuré un site Netlify (voir README).
+  # base_url: https://api.netlify.com
+
+# Permet de tester le CMS en local, sans GitHub : `npx decap-server` puis /admin/
+local_backend: true
+
+locale: fr
+site_url: /
+display_url: /
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: contenu
+    label: Contenu du portfolio
+    editor: { preview: false }
+    files:
+      - name: content
+        label: Tout le contenu
+        file: data/content.json
+        format: json
+        fields:
+          - label: Général
+            name: meta
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Titre de l'onglet, name: title, widget: string }
+              - { label: "Description (Google, réseaux sociaux)", name: description, widget: text }
+              - { label: Logo (texte), name: brandLogo, widget: string }
+              - { label: Marque — petite ligne, name: brandTopSmall, widget: string }
+              - { label: Marque — grande ligne, name: brandTopLarge, widget: string }
+              - { label: Texte de chargement, name: loadingLabel, widget: string }
+              - { label: Indicateur de défilement, name: scrollIndicator, widget: string }
+              - { label: Citation du pied de page, name: footerQuote, widget: string }
+              - { label: Copyright, name: footerCopyright, widget: string }
+
+          - label: Sections
+            name: scenes
+            widget: object
+            fields:
+              - label: Introduction
+                name: hero
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Nom, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - { label: Accroche, name: tagline, widget: text }
+                  - &atmosphere
+                    label: Ambiance du décor
+                    name: atmosphere
+                    widget: select
+                    options:
+                      - { label: Jour, value: day }
+                      - { label: Coucher de soleil, value: sunset }
+                      - { label: Coucher de soleil profond, value: sunset-deep }
+                      - { label: Crépuscule, value: dusk }
+                      - { label: Nuit, value: night }
+                      - { label: Nuit néon, value: neon-night }
+
+              - label: À propos
+                name: about
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - { label: Titre d'accroche, name: headline, widget: string }
+                  - label: Paragraphes
+                    name: paragraphs
+                    widget: list
+                    field: { label: Paragraphe, name: paragraph, widget: text }
+                  - label: Badges
+                    name: badges
+                    widget: list
+                    summary: "{{fields.label}} — {{fields.value}}"
+                    fields:
+                      - { label: Libellé, name: label, widget: string }
+                      - { label: Valeur, name: value, widget: string }
+                  - *atmosphere
+
+              - label: En route
+                name: walk
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - { label: Légende, name: caption, widget: string }
+                  - *atmosphere
+
+              - label: Compétences
+                name: skills
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - { label: Instruction, name: instruction, widget: string }
+                  - label: Catégories
+                    name: categories
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.code}} — {{fields.name}}"
+                    fields:
+                      - { label: Identifiant (sans espace ni accent), name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Minuscules, chiffres et tirets uniquement"] }
+                      - { label: Nom, name: name, widget: string }
+                      - { label: Nom court (roue), name: shortName, widget: string }
+                      - { label: Code, name: code, widget: string, hint: "Ex. CAT-05" }
+                      - { label: Description, name: description, widget: text }
+                      - label: Compétences
+                        name: items
+                        widget: list
+                        summary: "{{fields.name}} — {{fields.level}} %"
+                        fields:
+                          - { label: Nom, name: name, widget: string }
+                          - { label: Niveau (%), name: level, widget: number, value_type: int, min: 0, max: 100, default: 70 }
+                  - *atmosphere
+
+              - label: Missions (projets)
+                name: missions
+                widget: object
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - { label: Bouton des cartes, name: ctaLabel, widget: string }
+                  - { label: Bouton GitHub de la modale, name: modalActionLabel, widget: string }
+                  - { label: Bouton de fermeture, name: modalCloseLabel, widget: string }
+                  - label: Projets
+                    name: items
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.code}} — {{fields.title}}"
+                    fields:
+                      - { label: Identifiant (sans espace ni accent), name: id, widget: string, hint: "Ex. mon-projet" }
+                      - { label: Code, name: code, widget: string, hint: "Ex. OPÉRATION 05" }
+                      - { label: Titre, name: title, widget: string }
+                      - { label: Technologies, name: stack, widget: string, hint: "Séparées par « • »" }
+                      - { label: Difficulté (1 à 5), name: difficulty, widget: number, value_type: int, min: 1, max: 5, default: 3 }
+                      - { label: Résumé (carte), name: summary, widget: text }
+                      - { label: Briefing (modale), name: briefing, widget: text }
+                      - label: Objectifs
+                        name: objectives
+                        widget: list
+                        field: { label: Objectif, name: objective, widget: string }
+                      - { label: Lien GitHub, name: github, widget: string, required: false, pattern: ["^(https?://.+)?$", "Doit commencer par https://"] }
+                  - *atmosphere
+
+              - label: Parcours
+                name: parcours
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - label: Chiffres clés
+                    name: stats
+                    widget: list
+                    summary: "{{fields.value}}{{fields.suffix}} — {{fields.label}}"
+                    fields:
+                      - { label: Valeur, name: value, widget: number, value_type: int }
+                      - { label: Suffixe, name: suffix, widget: string, required: false, hint: "Ex. +, %" }
+                      - { label: Libellé, name: label, widget: string }
+                  - label: Frise
+                    name: timeline
+                    widget: list
+                    summary: "{{fields.period}} — {{fields.role}}"
+                    fields:
+                      - { label: Période, name: period, widget: string }
+                      - { label: Poste / diplôme, name: role, widget: string }
+                      - { label: Lieu / organisme, name: place, widget: string }
+                      - { label: Détails, name: details, widget: text }
+                  - *atmosphere
+
+              - label: Contact
+                name: contact
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Sous-titre, name: subtitle, widget: string }
+                  - { label: Texte d'introduction, name: lead, widget: text }
+                  - label: Liens
+                    name: links
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: Identifiant, name: id, widget: string, hint: "Ex. linkedin, github" }
+                      - { label: Libellé, name: label, widget: string }
+                      - { label: Sous-libellé, name: sublabel, widget: string }
+                      - { label: Adresse (URL), name: url, widget: string, pattern: ["^(https?://|mailto:).+", "Doit commencer par https:// ou mailto:"] }
+                  - *atmosphere
