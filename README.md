@@ -1,170 +1,101 @@
-# Portfolio Nihad Chliyah — Édition Vice City
+# Nihad Chliyah — Portfolio « Édition Vice City »
 
-Portfolio one-page en **HTML / CSS / JavaScript vanilla** (sans framework), inspiré de l'esthétique coucher de soleil, néons rose/orange et nuit violette des bandes-annonces de style Vice City, avec défilement cinématographique image par image sur `<canvas>` (*scroll-scrubbing*).
+Salut ! Je suis **Nihad Chliyah**, développeuse **Full Stack** en alternance chez **SNCF** et en formation Développeur Full Stack chez **IT Akademy** (titre RNCP 38606, niveau 6). Je m'intéresse particulièrement à l'**IA** et à la **cybersécurité**.
 
-> **Mode sans vidéo intégré** : si le dossier `./frames/` est vide (ou sans vidéos extraites), le site bascule automatiquement sur un décor CSS/SVG animé (coucher de soleil, soleil rayé, skyline, palmiers en parallaxe et transitions jour → coucher de soleil → nuit).
+Ce dépôt contient mon portfolio. Je voulais autre chose qu'un CV en ligne : une vraie expérience, inspirée des ambiances coucher de soleil, néons rose/orange et nuits violettes de Vice City. Quand on fait défiler la page, on avance dans une petite histoire en vidéo, scène par scène.
+
+🔗 **Voir le site :** _lien Vercel à venir_
+💼 [LinkedIn](https://www.linkedin.com/in/nihad-chliyah-71bb99128/) · 🐙 [GitHub](https://github.com/nihadchliyah)
 
 ---
 
-## Arborescence du projet
+## ✨ Ce que j'ai construit
+
+- **Défilement cinématographique** : chaque section est liée à une vidéo découpée en images WebP, que je redessine sur un `<canvas>` au rythme du scroll (*scroll-scrubbing*).
+- **7 scènes** : Introduction, À propos, En route, Compétences, Missions, Parcours et Contact.
+- **Roue des compétences** : on choisit une catégorie dans la roue pour afficher « l'arsenal » et le niveau de chaque techno.
+- **Missions** : mes projets présentés comme des contrats, avec étoiles de difficulté et modale « briefing ».
+- **Décor de secours** : si une vidéo manque, la section affiche un décor animé en CSS/SVG (soleil rayé, skyline, palmiers en parallaxe).
+- **Responsive** : images allégées pour mobile et respect de `prefers-reduced-motion`.
+- **Back-office** : je modifie mon profil et j'ajoute mes projets depuis une interface, sans toucher au code.
+
+## 🛠️ Stack
+
+**HTML, CSS et JavaScript vanilla**, sans framework, avec GSAP et ScrollTrigger pour les animations. Le contenu est stocké en JSON. J'utilise **ffmpeg** pour découper les vidéos, **Node.js** pour le serveur d'administration local (sans dépendance) et **Decap CMS** pour le back-office en ligne. Le site est hébergé sur **Vercel**.
+
+---
+
+## 📁 Organisation du projet
 
 ```text
 .
-├── index.html               # Structure one-page (7 scènes collantes + modale briefing)
-├── package.json             # Scripts npm (aucune dépendance) : npm run admin, npm run dev
-├── admin/
-│   ├── local.html           # Back-office local (+ local.css, local.js)
-│   ├── index.html           # Back-office en ligne (Decap CMS)
-│   └── config.yml           # Configuration de Decap CMS
-├── css/
-│   └── style.css            # Esthétique Vice City, dégradés, roue des compétences, responsive
+├── index.html               # La page unique (7 scènes + modale briefing)
+├── css/style.css            # Le style Vice City, la roue, le responsive
 ├── js/
-│   ├── frames.js            # Préchargement progressif des images WebP et rendu <canvas>
-│   └── main.js              # Contenu (content.json), roue, modale, curseur, GSAP + ScrollTrigger
+│   ├── frames.js            # Chargement des images et rendu sur <canvas>
+│   └── main.js              # Contenu, roue, modale, animations GSAP
 ├── data/
-│   ├── content.json         # Tous les textes, compétences, missions et liens (modifiable sans code)
-│   └── frames.json          # Nombre d'images par scène (écrit par le script d'extraction)
+│   ├── content.json         # Tous mes textes, compétences, projets et liens
+│   └── frames.json          # Nombre d'images par scène
+├── admin/
+│   ├── local.html           # Mon back-office local
+│   ├── index.html           # Mon back-office en ligne (Decap CMS)
+│   └── config.yml
 ├── scripts/
-│   ├── admin-server.mjs     # Serveur local : site + enregistrement de content.json
-│   ├── extract-frames.sh    # Extraction ffmpeg (macOS, Linux, Git Bash)
-│   └── extract-frames.ps1   # Extraction ffmpeg (Windows PowerShell)
-├── frames/                  # Images extraites : frames/<scene>/0001.webp et frames/<scene>/mobile/
-└── videos/                  # Vidéos sources MP4 (non versionnées, voir .gitignore)
+│   ├── admin-server.mjs     # Serveur local du back-office
+│   ├── extract-frames.ps1   # Découpage des vidéos (Windows)
+│   └── extract-frames.sh    # Découpage des vidéos (macOS / Linux / Git Bash)
+├── frames/                  # Images extraites des vidéos
+└── videos/                  # Vidéos sources (non versionnées, trop lourdes)
 ```
 
 ---
 
-## 1. Les scènes vidéo
+## 🚀 Lancer le projet en local
 
-Chaque section du site est associée à une vidéo (attribut `data-video-scene` dans `index.html`).
-Les vidéos sources sont des clips MP4 de 8 à 10 secondes en 1280×720, placés dans `./videos/` :
+Il faut seulement [Node.js](https://nodejs.org/), aucune installation de dépendances :
 
-| Fichier | Section | Scène |
-| :-- | :-- | :-- |
-| `videos/hero.mp4` | Introduction | Vue aérienne de la plage, arrivée sur le toit |
-| `videos/about.mp4` | À propos | Tir sur les bouteilles depuis la voiture |
-| `videos/walk.mp4` | En route | Marche vers la voiture, panneaux vides |
-| `videos/skills.mp4` | Compétences | Coffre de la voiture rempli de matériel tech |
-| `videos/missions.mp4` | Missions | Bureau de développeuse, de nuit |
-| `videos/parcours.mp4` | Parcours | Stand de tir sur le toit, de nuit |
-| `videos/contact.mp4` | Contact | Départ en voiture dans la rue néon |
+```bash
+npm run dev      # le site sur http://localhost:4000
+npm run admin    # le back-office sur http://localhost:4000/admin/local.html
+```
 
-Les vidéos ne sont pas versionnées (trop lourdes) : seules les images extraites dans `./frames/` le sont.
-Si une vidéo manque, la section correspondante affiche le décor animé en CSS/SVG.
+> Le site doit être servi en HTTP : ouvrir `index.html` directement bloque le chargement des fichiers JSON.
 
----
+## ✏️ Mettre à jour mon contenu
 
-## 2. Extraire les images (`ffmpeg`)
+Tout mon contenu se trouve dans [`data/content.json`](data/content.json). Pour le modifier :
 
-Prérequis : `ffmpeg` compilé avec `libwebp`.
+- **En local** : avec `npm run admin`, j'ai des onglets Profil, Projets, Compétences, Parcours, Contact et Textes du site. Je peux ajouter, réordonner ou supprimer des éléments, puis enregistrer avec `Ctrl+S`. Il ne reste qu'à faire `git commit` et `git push`.
+- **En ligne** : sur `/admin/`, je me connecte avec GitHub (Decap CMS). Chaque enregistrement crée un commit et Vercel redéploie le site tout seul.
 
-**Windows (PowerShell)**
+<details>
+<summary>Activer le back-office en ligne (configuration à faire une fois)</summary>
+
+1. Créer une application OAuth GitHub : *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App*
+   - *Homepage URL* : l'adresse du site
+   - *Authorization callback URL* : `https://api.netlify.com/auth/done`
+2. Créer un site Netlify gratuit relié au dépôt, puis *Site configuration* → *Access & security* → *OAuth* → *Install provider* → **GitHub**, avec le *Client ID* et le *Client Secret*.
+3. Dans [`admin/config.yml`](admin/config.yml), décommenter `site_domain:` et y mettre le domaine `xxx.netlify.app` de ce site.
+4. Ouvrir `https://mon-site/admin/` → **Se connecter avec GitHub**.
+
+</details>
+
+## 🎬 Ajouter ou remplacer une scène vidéo
+
+Je dépose le clip MP4 (1280×720, 8 à 10 s) dans `videos/` sous le nom de la scène (`hero`, `about`, `walk`, `skills`, `missions`, `parcours` ou `contact`), puis :
 
 ```powershell
-winget install Gyan.FFmpeg
+winget install Gyan.FFmpeg                                          # une seule fois
 powershell -ExecutionPolicy Bypass -File scripts\extract-frames.ps1
 ```
 
-**macOS, Linux ou Git Bash**
+Le script découpe chaque vidéo en images WebP (24 images/s, version desktop en 1280 px et mobile en 720 px). Il masque aussi le filigrane de la scène d'intro et met à jour `data/frames.json`. Je committe ensuite `frames/` et `data/frames.json`.
 
-```bash
-bash scripts/extract-frames.sh
-```
+## 🌐 Déploiement
 
-Le script :
-1. extrait chaque vidéo `./videos/<scene>.mp4` en WebP à **24 images/s**, **qualité 72** :
-   - desktop (`1280px` de large) dans `./frames/<scene>/0001.webp…`
-   - mobile (`720px` de large) dans `./frames/<scene>/mobile/0001.webp…`
-2. masque le filigrane CapCut de la scène `hero` (filtre `delogo`, coordonnées réglables en haut du script) ;
-3. écrit `./data/frames.json` avec le nombre d'images de chaque scène.
-
-Pour ajouter ou remplacer une scène : déposez la vidéo dans `./videos/` avec le bon nom, relancez le script, puis committez `frames/` et `data/frames.json`.
+Le site est déployé sur **Vercel** depuis la branche `main` (Framework Preset : `Other`, sans commande de build). Chaque `git push` sur `main` met le site en ligne automatiquement.
 
 ---
 
-## 3. Tester en local
-
-Le site doit être servi en HTTP (ouvrir `index.html` directement bloque le chargement des fichiers JSON).
-À la racine du projet :
-
-```bash
-npm run dev        # → http://localhost:4000 (aucune installation nécessaire)
-```
-
-Ou avec n'importe quel serveur statique : `npx serve .` (`http://localhost:3000`).
-
----
-
-## 4. Back-office : modifier le profil et les projets
-
-Tout le contenu se trouve dans `data/content.json`. Deux interfaces permettent de le modifier sans toucher au code.
-
-### Back-office local (sur votre PC)
-
-```bash
-npm run admin      # ouvre http://localhost:4000/admin/local.html
-```
-
-- Onglets **Profil**, **Projets**, **Compétences**, **Parcours**, **Contact** et **Textes du site**.
-- Ajouter, dupliquer, réordonner (↑ ↓) ou supprimer un élément ; les identifiants sont générés automatiquement à partir du titre.
-- **Enregistrer** (ou `Ctrl+S`) réécrit `data/content.json`. La version précédente est conservée dans `data/content.backup.json` (non versionnée).
-- **Voir le site ↗** ouvre le portfolio : rechargez-le pour voir vos modifications.
-- Pour mettre le site en ligne à jour :
-  ```bash
-  git add data/content.json
-  git commit -m "content: ajout du projet X"
-  git push
-  ```
-
-Le serveur n'écoute que sur votre machine (`127.0.0.1`). Ouverte sans lui (par exemple sur le site en ligne), la page `admin/local.html` passe en lecture seule. Le bouton **Télécharger** permet alors de récupérer le fichier modifié.
-
-### Back-office en ligne (Decap CMS, depuis n'importe où)
-
-`/admin/` affiche [Decap CMS](https://decapcms.org/). On s'y connecte avec GitHub et chaque enregistrement crée un commit, ce qui redéploie le site automatiquement. Mise en place (une seule fois) :
-
-1. **Publier le dépôt sur GitHub**, puis renseigner `repo: compte/depot` (et la branche de production) dans [`admin/config.yml`](admin/config.yml).
-2. **Créer une application OAuth GitHub** : GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App*
-   - *Homepage URL* : l'adresse du site
-   - *Authorization callback URL* : `https://api.netlify.com/auth/done`
-3. **Activer le fournisseur OAuth sur Netlify** (gratuit) : créez un site Netlify relié au dépôt, puis *Site configuration* → *Access & security* → *OAuth* → *Install provider* → **GitHub**, avec le *Client ID* et le *Client Secret* de l'étape 2.
-4. **Si le site est hébergé sur Vercel ou GitHub Pages** (et non sur Netlify), décommentez `site_domain: votre-site.netlify.app` dans `admin/config.yml` avec le domaine du site Netlify de l'étape 3.
-5. Ouvrez `https://votre-site/admin/`, puis cliquez sur **Se connecter avec GitHub**.
-
-Pour essayer Decap CMS en local sans GitHub : lancez `npx decap-server` dans un terminal et `npm run dev` dans un autre, puis ouvrez `http://localhost:4000/admin/`.
-
-> Decap CMS réécrit `content.json` avec sa propre mise en forme. Le premier enregistrement depuis `/admin/` peut donc produire un diff plus large que la modification elle-même. Le contenu, lui, reste identique.
-
----
-
-## 5. Déployer sur Vercel (ou GitHub Pages)
-
-### Sur Vercel
-1. Poussez le dépôt sur GitHub (ou utilisez la CLI Vercel).
-2. Depuis la racine du projet :
-   ```bash
-   npx vercel
-   ```
-   Ou connectez le dépôt depuis [vercel.com](https://vercel.com) :
-   - **Framework Preset** : `Other`
-   - **Build Command** : *(laisser vide)*
-   - **Output Directory** : `.`
-3. Pour la production :
-   ```bash
-   npx vercel --prod
-   ```
-
-### Sur GitHub Pages
-1. Dans les paramètres du dépôt GitHub → **Pages**.
-2. Source : **Deploy from a branch** → sélectionnez `main` et le dossier `/ (root)`.
-3. Enregistrez : le portfolio est accessible sur `https://<utilisateur>.github.io/<repo>/`.
-
----
-
-## Personnalisation rapide
-
-Modifiez uniquement [`data/content.json`](data/content.json), à la main ou via le back-office (section 4), pour mettre à jour :
-- Les textes de présentation (`about`)
-- Les catégories et niveaux de l'arsenal (`skills`)
-- Les projets, étoiles de difficulté et liens GitHub (`missions`)
-- Les chiffres clés et la frise (`parcours`)
-- Les liens sociaux et la citation finale (`contact` / `meta`)
+© 2026 Nihad Chliyah
