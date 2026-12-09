@@ -10,52 +10,69 @@ Portfolio one-page en **HTML / CSS / JavaScript vanilla** (sans framework), insp
 
 ```text
 .
-├── index.html               # Structure one-page (6 scènes collantes + modale briefing)
+├── index.html               # Structure one-page (7 scènes collantes + modale briefing)
 ├── css/
-│   └── style.css            # Esthétique Vice City, dégradés, roue des armes, responsive
+│   └── style.css            # Esthétique Vice City, dégradés, roue des compétences, responsive
 ├── js/
-│   ├── frames.js            # Préchargement progressif WebP (30 premières + arrière-plan) & <canvas>
-│   └── main.js              # Hydratation content.json, roue, modale, curseur, GSAP + ScrollTrigger
+│   ├── frames.js            # Préchargement progressif des images WebP et rendu <canvas>
+│   └── main.js              # Contenu (content.json), roue, modale, curseur, GSAP + ScrollTrigger
 ├── data/
-│   ├── content.json         # Tous les textes, compétences, missions et liens (éditable sans code)
-│   └── frames.json          # Manifeste généré automatiquement par scripts/extract-frames.sh
+│   ├── content.json         # Tous les textes, compétences, missions et liens (modifiable sans code)
+│   └── frames.json          # Nombre d'images par scène (écrit par le script d'extraction)
 ├── scripts/
-│   └── extract-frames.sh    # Extraction ffmpeg vers ./frames/<scene>/0001.webp
-├── videos/                  # À créer : hero.mp4, about.mp4, skills.mp4, contact.mp4
-└── frames/                  # Généré par le script d'extraction
+│   ├── extract-frames.sh    # Extraction ffmpeg (macOS, Linux, Git Bash)
+│   └── extract-frames.ps1   # Extraction ffmpeg (Windows PowerShell)
+├── frames/                  # Images extraites : frames/<scene>/0001.webp et frames/<scene>/mobile/
+└── videos/                  # Vidéos sources MP4 (non versionnées, voir .gitignore)
 ```
 
 ---
 
-## 1. Générer / préparer les vidéos sources
+## 1. Les scènes vidéo
 
-Placez 4 vidéos MP4 (H.264, idéalement 4 à 8 secondes chacune, 1920×1080, 24 ou 30 fps) dans le dossier `./videos/` :
+Chaque section du site est associée à une vidéo (attribut `data-video-scene` dans `index.html`).
+Les vidéos sources sont des clips MP4 de 8 à 10 secondes en 1280×720, placés dans `./videos/` :
 
-- `videos/hero.mp4` — Ouverture Vice City (route côtière au coucher du soleil, palmiers)
-- `videos/about.mp4` — Ambiance conduite / cockpit / skyline dorée
-- `videos/skills.mp4` — Ambiance néons / cyber / atelier nocturne
-- `videos/contact.mp4` — Nuit néon rose & violette
+| Fichier | Section | Scène |
+| :-- | :-- | :-- |
+| `videos/hero.mp4` | Introduction | Vue aérienne de la plage, arrivée sur le toit |
+| `videos/about.mp4` | À propos | Tir sur les bouteilles depuis la voiture |
+| `videos/walk.mp4` | En route | Marche vers la voiture, panneaux vides |
+| `videos/skills.mp4` | Compétences | Coffre de la voiture rempli de matériel tech |
+| `videos/missions.mp4` | Missions | Bureau de développeuse, de nuit |
+| `videos/parcours.mp4` | Parcours | Stand de tir sur le toit, de nuit |
+| `videos/contact.mp4` | Contact | Départ en voiture dans la rue néon |
 
-Astuces pour générer ces clips :
-- **Générateurs vidéo IA** (Runway, Luma Dream Machine, Kling, Sora, Veo) avec des prompts orientés *Miami sunset retro neon drive, palm silhouettes, cinematic tracking shot, no text*.
-- **Banques libres de droits** (Pexels, Pixabay) étalonnées avec des tons magenta/orange, ou rendu **Blender / Unreal** en boucle fluide.
+Les vidéos ne sont pas versionnées (trop lourdes) : seules les images extraites dans `./frames/` le sont.
+Si une vidéo manque, la section correspondante affiche le décor animé en CSS/SVG.
 
 ---
 
-## 2. Lancer l'extraction des images (`ffmpeg`)
+## 2. Extraire les images (`ffmpeg`)
 
-Prérequis : `ffmpeg` (compilé avec `libwebp`) et un shell Bash (macOS, Linux, ou Git Bash / WSL sous Windows).
+Prérequis : `ffmpeg` compilé avec `libwebp`.
+
+**Windows (PowerShell)**
+
+```powershell
+winget install Gyan.FFmpeg
+powershell -ExecutionPolicy Bypass -File scripts\extract-frames.ps1
+```
+
+**macOS, Linux ou Git Bash**
 
 ```bash
-chmod +x scripts/extract-frames.sh
 bash scripts/extract-frames.sh
 ```
 
-Ce script :
-1. Extrait chaque vidéo de `./videos/<scene>.mp4` en WebP à **24 images/s**, **qualité 75** :
-   - Version desktop (`1920px` de large) dans `./frames/<scene>/0001.webp…`
-   - Version mobile (`960px` de large) dans `./frames/<scene>/mobile/0001.webp…`
-2. Génère `./data/frames.json` avec le nombre exact d'images par scène.
+Le script :
+1. extrait chaque vidéo `./videos/<scene>.mp4` en WebP à **24 images/s**, **qualité 72** :
+   - desktop (`1280px` de large) dans `./frames/<scene>/0001.webp…`
+   - mobile (`720px` de large) dans `./frames/<scene>/mobile/0001.webp…`
+2. masque le filigrane CapCut de la scène `hero` (filtre `delogo`, coordonnées réglables en haut du script) ;
+3. écrit `./data/frames.json` avec le nombre d'images de chaque scène.
+
+Pour ajouter ou remplacer une scène : déposez la vidéo dans `./videos/` avec le bon nom, relancez le script, puis committez `frames/` et `data/frames.json`.
 
 ---
 
