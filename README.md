@@ -4,7 +4,7 @@ Salut ! Je suis **Nihad Chliyah**, développeuse **Full Stack** en alternance ch
 
 Ce dépôt contient mon portfolio. Je voulais autre chose qu'un CV en ligne : une vraie expérience, inspirée des ambiances coucher de soleil, néons rose/orange et nuits violettes de Vice City. Quand on fait défiler la page, on avance dans une petite histoire en vidéo, scène par scène.
 
-🔗 **Voir le site :** _lien Vercel à venir_
+🔗 **Voir le site : [nihad-chliyah.vercel.app](https://nihad-chliyah.vercel.app/)**
 💼 [LinkedIn](https://www.linkedin.com/in/nihad-chliyah-71bb99128/) · 🐙 [GitHub](https://github.com/nihadchliyah)
 
 ---
