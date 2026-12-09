@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Nihad Chliyah — Développeuse Fullstack • IA • Cybersécurité",
-    "description": "Portfolio interactif de Nihad Chliyah, développeuse fullstack en alternance chez SNCF. Projets IA, cybersécurité, fullstack.",
+    "title": "Nihad Chliyah — Développeuse Full Stack & Power Platform",
+    "description": "Portfolio interactif de Nihad Chliyah, développeuse Full Stack & Power Platform en alternance chez SNCF à Lyon : Power Apps, Power Automate, Power BI, Laravel, Java, JavaScript.",
     "brandLogo": "Nihad",
     "brandTopSmall": "CHLIYAH",
     "brandTopLarge": "NIHAD",
@@ -14,23 +14,24 @@
     "hero": {
       "navLabel": "INTRODUCTION",
       "title": "NIHAD CHLIYAH",
-      "subtitle": "DÉVELOPPEUSE FULLSTACK • IA • CYBERSÉCURITÉ • SNCF",
-      "tagline": "Code, systèmes critiques & intelligence artificielle sous les néons.",
+      "subtitle": "DÉVELOPPEUSE FULL STACK & POWER PLATFORM • ALTERNANCE SNCF • LYON",
+      "tagline": "Applications métier, automatisations & code sous les néons.",
       "atmosphere": "day"
     },
     "about": {
       "navLabel": "À PROPOS",
       "title": "ABOUT",
       "subtitle": "QUI EST AU VOLANT",
-      "headline": "Du terrain opérationnel à l'ingénierie Full Stack.",
+      "headline": "Transformer un besoin métier en outil simple et utile.",
       "paragraphs": [
-        "Je suis Nihad Chliyah, développeuse fullstack en alternance chez SNCF, en formation Développeur Full Stack chez IT Akademy (RNCP 38606, niveau 6).",
-        "Après une riche expérience professionnelle, je suis revenue au développement avec une passion pour les nouvelles technologies, la cybersécurité et l'IA."
+        "Développeuse Full Stack en alternance à la SNCF, je conçois des applications métier, des automatisations et des tableaux de bord avec la Microsoft Power Platform, et je pilote des projets digitaux au service des équipes.",
+        "Après une riche expérience professionnelle, je suis revenue au développement, ma formation d’origine. Je prépare aujourd’hui le titre Développeur Full Stack (RNCP niveau 6) chez IT Akademy, après une POEC Cybersécurité à l’EPSI.",
+        "Curieuse de nature, je suis de près l’IA et la cybersécurité."
       ],
       "badges": [
-        { "label": "POSTE", "value": "Alternante Full Stack @ SNCF" },
-        { "label": "CURSUS", "value": "IT Akademy • RNCP 38606 (Niv. 6)" },
-        { "label": "SPÉCIALITÉS", "value": "Full Stack • IA • Cybersécurité" }
+        { "label": "POSTE", "value": "Full Stack & Power Platform @ SNCF" },
+        { "label": "CURSUS", "value": "IT Akademy • RNCP 38606 (Bac+4)" },
+        { "label": "SPÉCIALITÉS", "value": "Power Platform • Full Stack • IA • Cyber" }
       ],
       "atmosphere": "sunset"
     },
@@ -192,15 +193,21 @@
       "stats": [
         { "value": 4, "suffix": "+", "label": "Langages & frameworks majeurs" },
         { "value": 28, "suffix": "", "label": "Compétences à l'arsenal" },
-        { "value": 6, "suffix": "", "label": "Niveau RNCP visé (Bac+3/4)" },
+        { "value": 6, "suffix": "", "label": "Niveau RNCP visé (Bac+4)" },
         { "value": 100, "suffix": "%", "label": "Engagement terrain & code" }
       ],
       "timeline": [
         {
-          "period": "EN COURS",
-          "role": "Développeur Full Stack",
-          "place": "IT Akademy • Alternance SNCF",
-          "details": "Titre RNCP 38606 (niveau 6). Développement fullstack, automatisation, Power Platform, bases de données et pratiques agiles en environnement industriel."
+          "period": "SEPT. 2025 – AUJOURD’HUI",
+          "role": "Développeuse Full Stack & Power Platform",
+          "place": "Groupe SNCF • Alternance • Lyon",
+          "details": "Applications métier avec Power Apps, automatisation de processus avec Power Automate, rapports Power BI, solutions SharePoint et gestion de projets digitaux : recueil des besoins, suivi et déploiement auprès des utilisateurs."
+        },
+        {
+          "period": "2025 – 2027",
+          "role": "Titre RNCP 38606 Développeur Full Stack (Bac+4)",
+          "place": "IT Akademy • En alternance",
+          "details": "JavaScript/TypeScript, PHP objet et design patterns, Laravel, MySQL/PostgreSQL, architecture applicative, UML, DevOps et CI/CD, Linux, réseaux, gestion de projet agile (Scrum, Kanban), cahier des charges, Green IT et SEO."
         },
         {
           "period": "2025",
@@ -211,8 +218,8 @@
         {
           "period": "2012 – 2014",
           "role": "DUT Développement Informatique",
-          "place": "ISTA Maroc",
-          "details": "Fondamentaux solides en algorithmique, programmation orientée objet, modélisation UML et bases de données relationnelles."
+          "place": "ISTA Taza (Maroc)",
+          "details": "Fondamentaux solides en algorithmique, programmation orientée objet, modélisation UML et Merise, et bases de données relationnelles."
         }
       ],
       "atmosphere": "night"
@@ -227,7 +234,7 @@
           "id": "linkedin",
           "label": "LINKEDIN",
           "sublabel": "Réseau & Profil",
-          "url": "https://www.linkedin.com/in/nihad-chliyah-71bb99128/"
+          "url": "https://www.linkedin.com/in/nihad-chliyah/"
         },
         {
           "id": "github",
