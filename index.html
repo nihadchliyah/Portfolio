@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nihad Chliyah — Développeuse Fullstack • IA • Cybersécurité</title>
+  <meta
+    name="description"
+    content="Portfolio interactif inspiré de l'esthétique néon coucher de soleil Vice City : Nihad Chliyah, développeuse fullstack en alternance chez SNCF."
+  />
+  <meta name="theme-color" content="#0d0417" />
+
+  <!-- Google Fonts : Anton (titres), Inter (texte), Mr Dafoe (logo néon) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Mr+Dafoe&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading" data-atmosphere="day">
+  <!-- Curseur personnalisé -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__ring"></span>
+    <span class="custom-cursor__dot"></span>
+  </div>
+
+  <!-- Écran de chargement -->
+  <div
+    class="loader"
+    id="loader"
+    role="status"
+    aria-live="polite"
+    aria-label="Chargement du portfolio"
+  >
+    <div class="loader__glow" aria-hidden="true"></div>
+    <div class="loader__inner">
+      <p class="loader__surname" data-content="meta.brandTopSmall">CHLIYAH</p>
+      <h1 class="loader__name" data-content="meta.brandTopLarge">NIHAD</h1>
+      <div class="loader__bar-track" aria-hidden="true">
+        <div class="loader__bar-fill" id="loader-bar"></div>
+      </div>
+      <p class="loader__status">
+        <span data-content="meta.loadingLabel">CHARGEMENT DE LA VILLE</span>
+        <span class="loader__percent" id="loader-percent">42 %</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Arrière-plan fixe : Canvas vidéo + Mode sans vidéo CSS/SVG -->
+  <div class="stage" aria-hidden="true">
+    <!-- Mode sans vidéo (affiché automatiquement si ./frames est vide) -->
+    <div class="fallback-backdrop" id="fallback-backdrop">
+      <div class="sky-layer sky-layer--day"></div>
+      <div class="sky-layer sky-layer--sunset"></div>
+      <div class="sky-layer sky-layer--sunset-deep"></div>
+      <div class="sky-layer sky-layer--dusk"></div>
+      <div class="sky-layer sky-layer--night"></div>
+      <div class="sky-layer sky-layer--neon-night"></div>
+
+      <div class="vice-stars" id="vice-stars"></div>
+      <div class="vice-sun" id="vice-sun"></div>
+      <div class="vice-haze"></div>
+
+      <!-- Horizon & grille rétro -->
+      <div class="vice-grid"></div>
+
+      <!-- Silhouettes immeubles & palmiers en SVG avec parallaxe -->
+      <svg
+        class="parallax-layer parallax-layer--skyline"
+        id="parallax-skyline"
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="xMidYMax slice"
+      >
+        <path
+          fill="currentColor"
+          d="M0,420 L0,310 L42,310 L42,240 L86,240 L86,320 L124,320 L124,190 L185,190 L185,275 L220,275 L220,210 L272,210 L272,155 L312,155 L312,265 L350,265 L350,295 L410,295 L410,175 L465,175 L465,245 L510,245 L510,140 L545,118 L580,140 L580,270 L625,270 L625,215 L690,215 L690,285 L745,285 L745,195 L805,195 L805,150 L855,150 L855,260 L905,260 L905,220 L965,220 L965,165 L1015,165 L1015,285 L1065,285 L1065,205 L1120,205 L1120,130 L1168,130 L1168,250 L1215,250 L1215,180 L1275,180 L1275,270 L1335,270 L1335,225 L1390,225 L1390,290 L1440,290 L1440,420 Z"
+        />
+        <!-- Fenêtres néon subtiles -->
+        <g fill="#ff3d8b" opacity="0.45">
+          <rect x="138" y="210" width="8" height="12" />
+          <rect x="155" y="210" width="8" height="12" />
+          <rect x="284" y="175" width="12" height="6" fill="#ffb347" />
+          <rect x="525" y="158" width="10" height="14" />
+          <rect x="548" y="158" width="10" height="14" />
+          <rect x="820" y="175" width="14" height="8" fill="#ffb347" />
+          <rect x="1136" y="155" width="16" height="6" />
+          <rect x="1136" y="172" width="16" height="6" fill="#ffb347" />
+        </g>
+      </svg>
+
+      <svg
+        class="parallax-layer parallax-layer--palms"
+        id="parallax-palms"
+        viewBox="0 0 1440 500"
+        preserveAspectRatio="xMidYMax slice"
+      >
+        <!-- Palmier gauche -->
+        <g transform="translate(80, 120)">
+          <path
+            d="M38,380 Q52,240 84,120 L96,124 Q72,244 62,380 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M88,122 Q30,82 -20,126 Q35,112 84,130 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M88,120 Q36,42 -5,56 Q44,74 84,122 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M90,118 Q94,35 142,26 Q116,66 94,122 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M92,122 Q160,64 206,102 Q154,100 94,128 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M92,126 Q165,122 198,176 Q146,144 90,132 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M86,126 Q24,132 -12,188 Q36,154 88,132 Z"
+            fill="currentColor"
+          />
+        </g>
+        <!-- Palmier droit -->
+        <g transform="translate(1210, 95)">
+          <path
+            d="M110,405 Q92,250 58,125 L46,129 Q74,254 84,405 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M52,126 Q-10,82 -58,128 Q-6,114 48,134 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M52,124 Q0,44 -42,58 Q8,76 48,126 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M54,122 Q58,38 108,28 Q82,70 58,126 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M56,126 Q126,66 174,104 Q120,102 58,132 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M56,130 Q130,126 164,182 Q112,150 54,136 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M50,130 Q-14,138 -52,194 Q-2,160 52,136 Z"
+            fill="currentColor"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Canvas plein écran pour le scroll-scrubbing vidéo -->
+    <canvas id="video-canvas"></canvas>
+
+    <!-- Voile de contraste pour la lisibilité du texte -->
+    <div class="stage-scrim"></div>
+    <div class="stage-grain"></div>
+  </div>
+
+  <!-- En-tête fixe (HUD) -->
+  <header class="hud" id="hud">
+    <a href="#scene-hero" class="hud__logo" aria-label="Retour en haut — Nihad Chliyah">
+      <span data-content="meta.brandLogo">Nihad</span>
+    </a>
+
+    <nav class="hud__right" aria-label="Navigation des sections">
+      <span class="hud__section-label" id="hud-section-label">INTRODUCTION</span>
+      <ul class="hud__dots" role="list">
+        <li><a href="#scene-hero" class="hud__dot is-active" data-nav="hero" aria-label="Section Introduction"></a></li>
+        <li><a href="#scene-about" class="hud__dot" data-nav="about" aria-label="Section À propos"></a></li>
+        <li><a href="#scene-skills" class="hud__dot" data-nav="skills" aria-label="Section Compétences"></a></li>
+        <li><a href="#scene-missions" class="hud__dot" data-nav="missions" aria-label="Section Missions"></a></li>
+        <li><a href="#scene-parcours" class="hud__dot" data-nav="parcours" aria-label="Section Parcours"></a></li>
+        <li><a href="#scene-contact" class="hud__dot" data-nav="contact" aria-label="Section Contact"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Indicateur de mode sans vidéo (discret, informatif) -->
+  <div class="mode-badge" id="mode-badge" hidden>
+    <span class="mode-badge__dot" aria-hidden="true"></span>
+    <span id="mode-badge-text">MODE SUNSET SVG</span>
+  </div>
+
+  <!-- Contenu principal : 6 scènes collantes -->
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section
+      class="scene scene--hero"
+      id="scene-hero"
+      data-scene="hero"
+      data-video-scene="hero"
+      data-atmosphere="day"
+      aria-labelledby="hero-title"
+    >
+      <div class="scene__sticky scene__sticky--hero">
+        <div class="hero-content">
+          <div class="hero-badge" data-anim="fade-up">
+            <span class="hero-badge__pulse" aria-hidden="true"></span>
+            <span>VICE EDITION • PORTFOLIO INTERACTIF</span>
+          </div>
+          <h1 class="display-title display-title--hero" id="hero-title" data-anim="title">
+            NIHAD CHLIYAH
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle" data-anim="fade-up">
+            DÉVELOPPEUSE FULLSTACK • IA • CYBERSÉCURITÉ • SNCF
+          </p>
+          <p class="hero-tagline" id="hero-tagline" data-anim="fade-up">
+            Code, systèmes critiques &amp; intelligence artificielle sous les néons.
+          </p>
+          <a href="#scene-about" class="scroll-cue" data-anim="fade-up" aria-label="Défiler vers la section suivante">
+            <span class="scroll-cue__text" data-content="meta.scrollIndicator">SCROLL</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section
+      class="scene scene--about"
+      id="scene-about"
+      data-scene="about"
+      data-video-scene="about"
+      data-atmosphere="sunset"
+      aria-labelledby="about-title"
+    >
+      <div class="scene__sticky">
+        <div class="scene__container">
+          <header class="section-head" data-anim="title">
+            <h2 class="display-title" id="about-title">ABOUT</h2>
+            <div class="section-sub">
+              <span class="section-sub__text" id="about-subtitle">QUI EST AU VOLANT</span>
+              <span class="section-sub__line" aria-hidden="true"></span>
+            </div>
+          </header>
+
+          <div class="about-grid">
+            <article class="glass-panel about-card" data-anim="fade-up">
+              <h3 class="about-card__headline" id="about-headline">
+                Du terrain opérationnel à l'ingénierie Full Stack.
+              </h3>
+              <div class="about-card__body" id="about-paragraphs">
+                <p>
+                  Je suis Nihad Chliyah, développeuse fullstack en alternance chez SNCF, en formation Développeur Full Stack chez IT Akademy (RNCP 38606, niveau 6).
+                </p>
+                <p>
+                  Après une riche expérience professionnelle, je suis revenue au développement avec une passion pour les nouvelles technologies, la cybersécurité et l'IA.
+                </p>
+              </div>
+            </article>
+
+            <aside class="about-badges" id="about-badges" data-anim="fade-up">
+              <!-- Rempli dynamiquement depuis data/content.json -->
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS (L'ARSENAL) -->
+    <section
+      class="scene scene--skills"
+      id="scene-skills"
+      data-scene="skills"
+      data-video-scene="skills"
+      data-atmosphere="sunset-deep"
+      aria-labelledby="skills-title"
+    >
+      <div class="scene__sticky">
+        <div class="scene__container">
+          <header class="section-head" data-anim="title">
+            <h2 class="display-title" id="skills-title">SKILLS</h2>
+            <div class="section-sub">
+              <span class="section-sub__text" id="skills-subtitle">L'ARSENAL</span>
+              <span class="section-sub__line" aria-hidden="true"></span>
+            </div>
+          </header>
+
+          <div class="arsenal-layout" data-anim="fade-up">
+            <!-- Roue des armes façon jeu vidéo -->
+            <div class="weapon-wheel-wrap">
+              <p class="arsenal-hint" id="skills-instruction">
+                Sélectionne une catégorie dans la roue pour inspecter l'équipement.
+              </p>
+
+              <div class="weapon-wheel" id="weapon-wheel" role="tablist" aria-label="Catégories de compétences">
+                <svg class="weapon-wheel__svg" viewBox="0 0 340 340" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="wheelGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ffb347" />
+                      <stop offset="50%" stop-color="#ff3d8b" />
+                      <stop offset="100%" stop-color="#b026ff" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="170" cy="170" r="154" class="wheel-outer-ring" />
+                  <circle cx="170" cy="170" r="62" class="wheel-inner-ring" />
+                  <line x1="170" y1="16" x2="170" y2="108" class="wheel-divider" />
+                  <line x1="170" y1="232" x2="170" y2="324" class="wheel-divider" />
+                  <line x1="16" y1="170" x2="108" y2="170" class="wheel-divider" />
+                  <line x1="232" y1="170" x2="324" y2="170" class="wheel-divider" />
+                </svg>
+
+                <!-- 4 quadrants interactifs générés/pilotés par JS -->
+                <div class="weapon-wheel__buttons" id="wheel-buttons"></div>
+
+                <div class="weapon-wheel__center" aria-live="polite">
+                  <span class="weapon-wheel__code" id="wheel-center-code">CAT-01</span>
+                  <strong class="weapon-wheel__name" id="wheel-center-name">Langages</strong>
+                  <span class="weapon-wheel__count" id="wheel-center-count">8 outils</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grille détaillée avec jauges -->
+            <div class="glass-panel arsenal-panel" role="tabpanel" id="arsenal-panel">
+              <div class="arsenal-panel__head">
+                <div>
+                  <span class="arsenal-panel__kicker" id="arsenal-cat-code">CAT-01</span>
+                  <h3 class="arsenal-panel__title" id="arsenal-cat-name">Langages</h3>
+                </div>
+                <span class="arsenal-panel__total" id="arsenal-cat-total">8 ITEMS</span>
+              </div>
+              <p class="arsenal-panel__desc" id="arsenal-cat-desc"></p>
+              <div class="skills-grid" id="skills-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MISSIONS -->
+    <section
+      class="scene scene--missions"
+      id="scene-missions"
+      data-scene="missions"
+      data-video-scene="skills"
+      data-atmosphere="dusk"
+      aria-labelledby="missions-title"
+    >
+      <div class="scene__sticky">
+        <div class="scene__container">
+          <header class="section-head" data-anim="title">
+            <h2 class="display-title" id="missions-title">MISSIONS</h2>
+            <div class="section-sub">
+              <span class="section-sub__text" id="missions-subtitle">CONTRATS &amp; PROJETS</span>
+              <span class="section-sub__line" aria-hidden="true"></span>
+            </div>
+          </header>
+
+          <div class="missions-grid" id="missions-grid" data-anim="fade-up">
+            <!-- Cartes de missions générées depuis data/content.json -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PARCOURS -->
+    <section
+      class="scene scene--parcours"
+      id="scene-parcours"
+      data-scene="parcours"
+      data-video-scene="about"
+      data-atmosphere="night"
+      aria-labelledby="parcours-title"
+    >
+      <div class="scene__sticky">
+        <div class="scene__container">
+          <header class="section-head" data-anim="title">
+            <h2 class="display-title" id="parcours-title">PARCOURS</h2>
+            <div class="section-sub">
+              <span class="section-sub__text" id="parcours-subtitle">STATS DU PERSONNAGE</span>
+              <span class="section-sub__line" aria-hidden="true"></span>
+            </div>
+          </header>
+
+          <div class="parcours-layout">
+            <div class="stats-grid" id="stats-grid" data-anim="fade-up">
+              <!-- Compteurs animés -->
+            </div>
+
+            <ol class="timeline" id="parcours-timeline" data-anim="fade-up">
+              <!-- Frise chronologique -->
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section
+      class="scene scene--contact"
+      id="scene-contact"
+      data-scene="contact"
+      data-video-scene="contact"
+      data-atmosphere="neon-night"
+      aria-labelledby="contact-title"
+    >
+      <div class="scene__sticky scene__sticky--contact">
+        <div class="scene__container scene__container--narrow">
+          <header class="section-head section-head--center" data-anim="title">
+            <h2 class="display-title" id="contact-title">CONTACT</h2>
+            <div class="section-sub section-sub--center">
+              <span class="section-sub__line" aria-hidden="true"></span>
+              <span class="section-sub__text" id="contact-subtitle">NOUVELLE MISSION ?</span>
+              <span class="section-sub__line" aria-hidden="true"></span>
+            </div>
+          </header>
+
+          <p class="contact-lead" id="contact-lead" data-anim="fade-up">
+            Prête à rejoindre vos prochains défis techniques en développement fullstack, IA ou cybersécurité.
+          </p>
+
+          <div class="contact-actions" id="contact-links" data-anim="fade-up">
+            <!-- Gros boutons néon LinkedIn & GitHub -->
+          </div>
+
+          <footer class="contact-footer" data-anim="fade-up">
+            <blockquote class="footer-quote" data-content="meta.footerQuote">
+              « La meilleure façon d'apprendre, c'est de faire. »
+            </blockquote>
+            <p class="footer-copy" data-content="meta.footerCopyright">
+              © 2026 Nihad Chliyah — Édition Vice City
+            </p>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Panneau / Modale Briefing de Mission -->
+  <div
+    class="mission-modal"
+    id="mission-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-mission-title"
+    hidden
+  >
+    <div class="mission-modal__backdrop" data-close-modal></div>
+    <div class="mission-modal__panel" role="document">
+      <div class="mission-modal__topbar">
+        <span class="mission-modal__code" id="modal-mission-code">OPÉRATION 01</span>
+        <button
+          type="button"
+          class="mission-modal__close"
+          id="modal-close-btn"
+          aria-label="Fermer le briefing"
+          data-close-modal
+        >
+          ✕
+        </button>
+      </div>
+
+      <h3 class="mission-modal__title" id="modal-mission-title">snake-genetic-ai</h3>
+      <div class="mission-modal__meta">
+        <span class="mission-modal__stack" id="modal-mission-stack"></span>
+        <span class="mission-modal__stars" id="modal-mission-stars" aria-label="Difficulté"></span>
+      </div>
+
+      <p class="mission-modal__briefing" id="modal-mission-briefing"></p>
+
+      <div class="mission-modal__objectives-wrap">
+        <h4 class="mission-modal__section-label">OBJECTIFS DE MISSION</h4>
+        <ul class="mission-modal__objectives" id="modal-mission-objectives"></ul>
+      </div>
+
+      <div class="mission-modal__actions">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="neon-btn neon-btn--pink"
+          id="modal-mission-github"
+        >
+          VOIR SUR GITHUB
+        </a>
+        <button type="button" class="neon-btn neon-btn--ghost" data-close-modal id="modal-close-action">
+          FERMER LE BRIEFING
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP + ScrollTrigger (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Scripts de l'application -->
+  <script src="js/frames.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

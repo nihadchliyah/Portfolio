@@ -1,0 +1,15 @@
+# Vidéos sources (trop lourdes pour Git : seules les images extraites sont versionnées)
+videos/*.mp4
+videos/*.mov
+
+# Dépendances et outils
+node_modules/
+.vercel/
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

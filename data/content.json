@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "title": "Nihad Chliyah — Développeuse Fullstack • IA • Cybersécurité",
+    "description": "Portfolio interactif de Nihad Chliyah, développeuse fullstack en alternance chez SNCF. Projets IA, cybersécurité, fullstack.",
+    "brandLogo": "Nihad",
+    "brandTopSmall": "CHLIYAH",
+    "brandTopLarge": "NIHAD",
+    "loadingLabel": "CHARGEMENT DE LA VILLE",
+    "scrollIndicator": "SCROLL",
+    "footerQuote": "La meilleure façon d'apprendre, c'est de faire.",
+    "footerCopyright": "© 2026 Nihad Chliyah — Édition Vice City"
+  },
+  "scenes": {
+    "hero": {
+      "navLabel": "INTRODUCTION",
+      "title": "NIHAD CHLIYAH",
+      "subtitle": "DÉVELOPPEUSE FULLSTACK • IA • CYBERSÉCURITÉ • SNCF",
+      "tagline": "Code, systèmes critiques & intelligence artificielle sous les néons.",
+      "atmosphere": "day"
+    },
+    "about": {
+      "navLabel": "À PROPOS",
+      "title": "ABOUT",
+      "subtitle": "QUI EST AU VOLANT",
+      "headline": "Du terrain opérationnel à l'ingénierie Full Stack.",
+      "paragraphs": [
+        "Je suis Nihad Chliyah, développeuse fullstack en alternance chez SNCF, en formation Développeur Full Stack chez IT Akademy (RNCP 38606, niveau 6).",
+        "Après une riche expérience professionnelle, je suis revenue au développement avec une passion pour les nouvelles technologies, la cybersécurité et l'IA."
+      ],
+      "badges": [
+        { "label": "POSTE", "value": "Alternante Full Stack @ SNCF" },
+        { "label": "CURSUS", "value": "IT Akademy • RNCP 38606 (Niv. 6)" },
+        { "label": "SPÉCIALITÉS", "value": "Full Stack • IA • Cybersécurité" }
+      ],
+      "atmosphere": "sunset"
+    },
+    "skills": {
+      "navLabel": "COMPÉTENCES",
+      "title": "SKILLS",
+      "subtitle": "L'ARSENAL",
+      "instruction": "Sélectionne une catégorie dans la roue pour inspecter l'équipement.",
+      "categories": [
+        {
+          "id": "languages",
+          "name": "Langages",
+          "shortName": "CODE",
+          "code": "CAT-01",
+          "description": "Maîtrise polyvalente du front-end dynamique aux systèmes typés et scripts d'automatisation.",
+          "items": [
+            { "name": "JavaScript", "level": 92 },
+            { "name": "TypeScript", "level": 86 },
+            { "name": "PHP", "level": 85 },
+            { "name": "Python", "level": 84 },
+            { "name": "Java", "level": 78 },
+            { "name": "C#", "level": 76 },
+            { "name": "HTML5", "level": 95 },
+            { "name": "CSS3", "level": 92 }
+          ]
+        },
+        {
+          "id": "backend",
+          "name": "Backend",
+          "shortName": "BACK",
+          "code": "CAT-02",
+          "description": "Conception d'API robustes, architectures MVC, services d'entreprise et plateformes web.",
+          "items": [
+            { "name": "Node.js", "level": 88 },
+            { "name": "Laravel", "level": 86 },
+            { "name": "Spring Boot", "level": 76 },
+            { "name": "ASP.NET", "level": 75 },
+            { "name": "WordPress", "level": 82 }
+          ]
+        },
+        {
+          "id": "databases",
+          "name": "Bases de données",
+          "shortName": "DATA",
+          "code": "CAT-03",
+          "description": "Modélisation relationnelle, requêtage avancé, bases NoSQL et écosystème Dataverse.",
+          "items": [
+            { "name": "SQL", "level": 90 },
+            { "name": "MySQL", "level": 88 },
+            { "name": "SQL Server", "level": 82 },
+            { "name": "PostgreSQL", "level": 84 },
+            { "name": "MongoDB", "level": 80 },
+            { "name": "Dataverse", "level": 82 }
+          ]
+        },
+        {
+          "id": "tools",
+          "name": "Outils",
+          "shortName": "OPS",
+          "code": "CAT-04",
+          "description": "Automatisation, BI, Power Platform, modélisation et pilotage agile en entreprise.",
+          "items": [
+            { "name": "Git", "level": 90 },
+            { "name": "GitHub", "level": 90 },
+            { "name": "Ansible", "level": 75 },
+            { "name": "Power BI", "level": 84 },
+            { "name": "Power Apps", "level": 85 },
+            { "name": "Power Automate", "level": 85 },
+            { "name": "Excel", "level": 90 },
+            { "name": "UML", "level": 84 },
+            { "name": "Agile", "level": 88 }
+          ]
+        }
+      ],
+      "atmosphere": "sunset-deep"
+    },
+    "missions": {
+      "navLabel": "MISSIONS",
+      "title": "MISSIONS",
+      "subtitle": "CONTRATS & PROJETS",
+      "ctaLabel": "OUVRIR LE BRIEFING",
+      "modalActionLabel": "VOIR SUR GITHUB",
+      "modalCloseLabel": "FERMER LE BRIEFING",
+      "items": [
+        {
+          "id": "snake-genetic-ai",
+          "code": "OPÉRATION 01",
+          "title": "snake-genetic-ai",
+          "stack": "JavaScript • Réseau de neurones • Algorithme génétique",
+          "difficulty": 5,
+          "summary": "Snake joué par une IA, réseau de neurones entraîné par algorithme génétique (JavaScript).",
+          "briefing": "Simulation autonome où chaque génération d'agents apprend à survivre et optimiser sa trajectoire sans supervision humaine. Implémentation d'un perceptron multicouche, sélection naturelle, croisement et mutation en JavaScript pur sur Canvas.",
+          "objectives": [
+            "Coder un réseau de neurones feed-forward from scratch en JS",
+            "Mettre en place sélection, crossover et mutation génétique",
+            "Visualiser en temps réel les générations et scores sur Canvas"
+          ],
+          "github": "https://github.com/nihadchliyah/snake-genetic-ai"
+        },
+        {
+          "id": "TaskFlow-Laravel",
+          "code": "OPÉRATION 02",
+          "title": "TaskFlow-Laravel",
+          "stack": "Laravel • PHP • MySQL • Blade",
+          "difficulty": 4,
+          "summary": "Gestionnaire de tâches avec catégories (Laravel).",
+          "briefing": "Application web structurée pour orchestrer les tâches quotidiennes par catégories et priorités. Architecture MVC Laravel propre, authentification sécurisée, migrations relationnelles et interface fluide.",
+          "objectives": [
+            "Modéliser les relations tâches / catégories avec Eloquent ORM",
+            "Sécuriser les routes, validations et actions utilisateur",
+            "Offrir un filtrage rapide et une UX claire"
+          ],
+          "github": "https://github.com/nihadchliyah/TaskFlow-Laravel"
+        },
+        {
+          "id": "mediatheque-api",
+          "code": "OPÉRATION 03",
+          "title": "mediatheque-api",
+          "stack": "TypeScript • Node.js • REST API",
+          "difficulty": 4,
+          "summary": "API de médiathèque (TypeScript).",
+          "briefing": "API REST typée dédiée à la gestion d'un catalogue culturel (livres, médias, emprunts, adhérents). Typage strict TypeScript, séparation claire contrôleurs/services et gestion structurée des erreurs.",
+          "objectives": [
+            "Concevoir des endpoints RESTful maintenables et typés",
+            "Valider les entrées et sécuriser l'accès aux ressources",
+            "Structurer la logique métier et la persistance"
+          ],
+          "github": "https://github.com/nihadchliyah/mediatheque-api"
+        },
+        {
+          "id": "Lyon_Local_food",
+          "code": "OPÉRATION 04",
+          "title": "Lyon_Local_food",
+          "stack": "JavaScript • HTML5 • CSS3 • Web App",
+          "difficulty": 3,
+          "summary": "Application web sur l'alimentation locale à Lyon (JavaScript).",
+          "briefing": "Plateforme mettant en lumière les circuits courts, producteurs locaux et bonnes adresses alimentaires à Lyon. Expérience utilisateur interactive pensée pour découvrir facilement les initiatives locales.",
+          "objectives": [
+            "Valoriser les acteurs locaux lyonnais via une interface claire",
+            "Implémenter la recherche et le filtrage dynamique en JS vanilla",
+            "Assurer une navigation responsive mobile et desktop"
+          ],
+          "github": "https://github.com/nihadchliyah/Lyon_Local_food"
+        }
+      ],
+      "atmosphere": "dusk"
+    },
+    "parcours": {
+      "navLabel": "PARCOURS",
+      "title": "PARCOURS",
+      "subtitle": "STATS DU PERSONNAGE",
+      "stats": [
+        { "value": 4, "suffix": "+", "label": "Langages & frameworks majeurs" },
+        { "value": 28, "suffix": "", "label": "Compétences à l'arsenal" },
+        { "value": 6, "suffix": "", "label": "Niveau RNCP visé (Bac+3/4)" },
+        { "value": 100, "suffix": "%", "label": "Engagement terrain & code" }
+      ],
+      "timeline": [
+        {
+          "period": "EN COURS",
+          "role": "Développeur Full Stack",
+          "place": "IT Akademy • Alternance SNCF",
+          "details": "Titre RNCP 38606 (niveau 6). Développement fullstack, automatisation, Power Platform, bases de données et pratiques agiles en environnement industriel."
+        },
+        {
+          "period": "2025",
+          "role": "POEC Développeuse Cybersécurité",
+          "place": "EPSI Lyon",
+          "details": "Sécurité applicative, bonnes pratiques de durcissement, analyse de vulnérabilités et sensibilisation aux menaces modernes."
+        },
+        {
+          "period": "2012 – 2014",
+          "role": "DUT Développement Informatique",
+          "place": "ISTA Maroc",
+          "details": "Fondamentaux solides en algorithmique, programmation orientée objet, modélisation UML et bases de données relationnelles."
+        }
+      ],
+      "atmosphere": "night"
+    },
+    "contact": {
+      "navLabel": "CONTACT",
+      "title": "CONTACT",
+      "subtitle": "NOUVELLE MISSION ?",
+      "lead": "Prête à rejoindre vos prochains défis techniques en développement fullstack, IA ou cybersécurité.",
+      "links": [
+        {
+          "id": "linkedin",
+          "label": "LINKEDIN",
+          "sublabel": "Réseau & Profil",
+          "url": "https://www.linkedin.com/in/nihad-chliyah-71bb99128/"
+        },
+        {
+          "id": "github",
+          "label": "GITHUB",
+          "sublabel": "Code & Dépôts",
+          "url": "https://github.com/nihadchliyah"
+        }
+      ],
+      "atmosphere": "neon-night"
+    }
+  }
+}

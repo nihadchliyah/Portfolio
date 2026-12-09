@@ -1,0 +1,12 @@
+{
+  "fps": 24,
+  "quality": 75,
+  "desktopWidth": 1920,
+  "mobileWidth": 960,
+  "scenes": {
+    "hero": { "count": 0, "mobileCount": 0, "path": "frames/hero", "mobilePath": "frames/hero/mobile" },
+    "about": { "count": 0, "mobileCount": 0, "path": "frames/about", "mobilePath": "frames/about/mobile" },
+    "skills": { "count": 0, "mobileCount": 0, "path": "frames/skills", "mobilePath": "frames/skills/mobile" },
+    "contact": { "count": 0, "mobileCount": 0, "path": "frames/contact", "mobilePath": "frames/contact/mobile" }
+  }
+}
