@@ -13,6 +13,7 @@
   "scenes": {
     "hero": {
       "navLabel": "INTRODUCTION",
+      "badge": "DISPONIBLE • LYON",
       "title": "NIHAD CHLIYAH",
       "subtitle": "DÉVELOPPEUSE FULL STACK & POWER PLATFORM • ALTERNANCE SNCF • LYON",
       "tagline": "Applications métier, automatisations & code sous les néons.",

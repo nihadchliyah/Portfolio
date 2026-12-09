@@ -17,6 +17,7 @@
     title: 'Titre',
     subtitle: 'Sous-titre',
     tagline: 'Accroche',
+    badge: 'Badge au-dessus du nom (vide = masqué)',
     headline: 'Titre d’accroche',
     paragraphs: 'Paragraphes',
     badges: 'Badges',
@@ -124,7 +125,7 @@
 
   /** Champs d'une scène déjà édités dans un onglet dédié (exclus de « Textes du site »). */
   const HANDLED = {
-    hero: ['title', 'subtitle', 'tagline'],
+    hero: ['badge', 'title', 'subtitle', 'tagline'],
     about: ['headline', 'paragraphs', 'badges'],
     skills: ['categories'],
     missions: ['items'],

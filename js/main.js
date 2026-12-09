@@ -64,6 +64,8 @@
     // 1. Hero
     if (scenes.hero) {
       $('#hero-title').textContent = scenes.hero.title;
+      $('#hero-badge-text').textContent = scenes.hero.badge || '';
+      $('#hero-badge').hidden = !scenes.hero.badge;
       $('#hero-subtitle').textContent = scenes.hero.subtitle;
       $('#hero-tagline').textContent = scenes.hero.tagline;
     }

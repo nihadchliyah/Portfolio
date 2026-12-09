@@ -825,6 +825,10 @@ body.has-video .stage-scrim {
   color: var(--cream);
 }
 
+.hero-badge[hidden] {
+  display: none;
+}
+
 .hero-badge__pulse {
   width: 8px;
   height: 8px;

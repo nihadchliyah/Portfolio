@@ -57,6 +57,7 @@ collections:
                 collapsed: true
                 fields:
                   - { label: Libellé du menu, name: navLabel, widget: string }
+                  - { label: Badge au-dessus du nom (vide = masqué), name: badge, widget: string, required: false }
                   - { label: Nom, name: title, widget: string }
                   - { label: Sous-titre, name: subtitle, widget: string }
                   - { label: Accroche, name: tagline, widget: text }
