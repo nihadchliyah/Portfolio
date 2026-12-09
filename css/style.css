@@ -688,6 +688,41 @@ body[data-atmosphere="neon-night"] .vice-sun {
   text-align: center;
 }
 
+/* Scène de transition : la vidéo occupe l'écran, une courte légende en bas à gauche */
+.scene--walk {
+  min-height: 260vh;
+}
+
+.scene__sticky--walk {
+  align-items: flex-end;
+  padding-bottom: clamp(40px, 9vh, 96px);
+}
+
+.walk-caption {
+  max-width: 560px;
+}
+
+.walk-caption__kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.display-title--walk {
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+}
+
+.walk-caption__text {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
 .scene__container {
   width: min(1180px, 100%);
   margin: 0 auto;

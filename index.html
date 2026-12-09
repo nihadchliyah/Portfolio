@@ -195,7 +195,7 @@
     <span id="mode-badge-text">MODE SUNSET SVG</span>
   </div>
 
-  <!-- Contenu principal : 6 scènes collantes -->
+  <!-- Contenu principal : 7 scènes collantes -->
   <main id="main-content">
     <!-- 1. HERO -->
     <section
@@ -271,7 +271,25 @@
       </div>
     </section>
 
-    <!-- 3. SKILLS (L'ARSENAL) -->
+    <!-- 3. TRANSITION (EN ROUTE) -->
+    <section
+      class="scene scene--walk"
+      id="scene-walk"
+      data-scene="walk"
+      data-video-scene="walk"
+      data-atmosphere="sunset"
+      aria-labelledby="walk-title"
+    >
+      <div class="scene__sticky scene__sticky--walk">
+        <div class="walk-caption" data-anim="fade-up">
+          <span class="walk-caption__kicker" data-content="scenes.walk.subtitle">PROCHAINE DESTINATION</span>
+          <h2 class="display-title display-title--walk" id="walk-title" data-content="scenes.walk.title">EN ROUTE</h2>
+          <p class="walk-caption__text" data-content="scenes.walk.caption">Chaque projet commence par un premier pas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS (L'ARSENAL) -->
     <section
       class="scene scene--skills"
       id="scene-skills"
@@ -342,13 +360,13 @@
       </div>
     </section>
 
-    <!-- 4. MISSIONS -->
+    <!-- 5. MISSIONS -->
     <section
       class="scene scene--missions"
       id="scene-missions"
       data-scene="missions"
-      data-video-scene="skills"
-      data-atmosphere="dusk"
+      data-video-scene="missions"
+      data-atmosphere="night"
       aria-labelledby="missions-title"
     >
       <div class="scene__sticky">
@@ -368,12 +386,12 @@
       </div>
     </section>
 
-    <!-- 5. PARCOURS -->
+    <!-- 6. PARCOURS -->
     <section
       class="scene scene--parcours"
       id="scene-parcours"
       data-scene="parcours"
-      data-video-scene="about"
+      data-video-scene="parcours"
       data-atmosphere="night"
       aria-labelledby="parcours-title"
     >
@@ -400,7 +418,7 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT -->
+    <!-- 7. CONTACT -->
     <section
       class="scene scene--contact"
       id="scene-contact"

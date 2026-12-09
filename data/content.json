@@ -34,6 +34,13 @@
       ],
       "atmosphere": "sunset"
     },
+    "walk": {
+      "navLabel": "EN ROUTE",
+      "title": "EN ROUTE",
+      "subtitle": "PROCHAINE DESTINATION",
+      "caption": "Chaque projet commence par un premier pas.",
+      "atmosphere": "sunset"
+    },
     "skills": {
       "navLabel": "COMPÉTENCES",
       "title": "SKILLS",
