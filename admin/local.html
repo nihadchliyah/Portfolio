@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Back-office Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="local.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__row">
+      <div class="brand">
+        <span class="brand__title">BACK-OFFICE</span>
+        <span class="brand__sub">Portfolio • Vice City</span>
+      </div>
+      <div class="actions">
+        <span id="status" class="status" aria-live="polite"></span>
+        <a class="btn btn--ghost" href="../" target="_blank" rel="noopener">Voir le site ↗</a>
+        <button id="btn-download" class="btn btn--ghost" type="button" title="Télécharger content.json">Télécharger</button>
+        <button id="btn-save" class="btn btn--primary" type="button" disabled>Enregistrer</button>
+      </div>
+    </div>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Sections"></nav>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="panel" class="panel" role="tabpanel">
+    <p class="loading">Chargement du contenu…</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="local.js"></script>
+</body>
+</html>
