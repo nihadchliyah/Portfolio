@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-vice-city",
+  "private": true,
+  "description": "Portfolio one-page de Nihad Chliyah — Édition Vice City",
+  "type": "module",
+  "scripts": {
+    "admin": "node scripts/admin-server.mjs",
+    "dev": "node scripts/admin-server.mjs --no-open"
+  }
+}
