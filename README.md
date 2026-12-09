@@ -4,12 +4,12 @@ Salut ! Je suis **Nihad Chliyah**, développeuse **Full Stack** en alternance ch
 
 Ce dépôt contient mon portfolio. Je voulais autre chose qu'un CV en ligne : une vraie expérience, inspirée des ambiances coucher de soleil, néons rose/orange et nuits violettes de Vice City. Quand on fait défiler la page, on avance dans une petite histoire en vidéo, scène par scène.
 
-🔗 **Voir le site : [nihad-chliyah.vercel.app](https://nihad-chliyah.vercel.app/)**
-💼 [LinkedIn](https://www.linkedin.com/in/nihad-chliyah-71bb99128/) · 🐙 [GitHub](https://github.com/nihadchliyah)
+**Voir le site : [nihad-chliyah.vercel.app](https://nihad-chliyah.vercel.app/)**
+[LinkedIn](https://www.linkedin.com/in/nihad-chliyah-71bb99128/) · [GitHub](https://github.com/nihadchliyah)
 
 ---
 
-## ✨ Ce que j'ai construit
+## Ce que j'ai construit
 
 - **Défilement cinématographique** : chaque section est liée à une vidéo découpée en images WebP, que je redessine sur un `<canvas>` au rythme du scroll (*scroll-scrubbing*).
 - **7 scènes** : Introduction, À propos, En route, Compétences, Missions, Parcours et Contact.
@@ -19,13 +19,13 @@ Ce dépôt contient mon portfolio. Je voulais autre chose qu'un CV en ligne : un
 - **Responsive** : images allégées pour mobile et respect de `prefers-reduced-motion`.
 - **Back-office** : je modifie mon profil et j'ajoute mes projets depuis une interface, sans toucher au code.
 
-## 🛠️ Stack
+## Stack
 
 **HTML, CSS et JavaScript vanilla**, sans framework, avec GSAP et ScrollTrigger pour les animations. Le contenu est stocké en JSON. J'utilise **ffmpeg** pour découper les vidéos, **Node.js** pour le serveur d'administration local (sans dépendance) et **Decap CMS** pour le back-office en ligne. Le site est hébergé sur **Vercel**.
 
 ---
 
-## 📁 Organisation du projet
+## Organisation du projet
 
 ```text
 .
@@ -51,7 +51,7 @@ Ce dépôt contient mon portfolio. Je voulais autre chose qu'un CV en ligne : un
 
 ---
 
-## 🚀 Lancer le projet en local
+## Lancer le projet en local
 
 Il faut seulement [Node.js](https://nodejs.org/), aucune installation de dépendances :
 
@@ -62,7 +62,7 @@ npm run admin    # le back-office sur http://localhost:4000/admin/local.html
 
 > Le site doit être servi en HTTP : ouvrir `index.html` directement bloque le chargement des fichiers JSON.
 
-## ✏️ Mettre à jour mon contenu
+## Mettre à jour mon contenu
 
 Tout mon contenu se trouve dans [`data/content.json`](data/content.json). Pour le modifier :
 
@@ -81,7 +81,7 @@ Tout mon contenu se trouve dans [`data/content.json`](data/content.json). Pour l
 
 </details>
 
-## 🎬 Ajouter ou remplacer une scène vidéo
+## Ajouter ou remplacer une scène vidéo
 
 Je dépose le clip MP4 (1280×720, 8 à 10 s) dans `videos/` sous le nom de la scène (`hero`, `about`, `walk`, `skills`, `missions`, `parcours` ou `contact`), puis :
 
@@ -92,7 +92,7 @@ powershell -ExecutionPolicy Bypass -File scripts\extract-frames.ps1
 
 Le script découpe chaque vidéo en images WebP (24 images/s, version desktop en 1280 px et mobile en 720 px). Il masque aussi le filigrane de la scène d'intro et met à jour `data/frames.json`. Je committe ensuite `frames/` et `data/frames.json`.
 
-## 🌐 Déploiement
+## Déploiement
 
 Le site est déployé sur **Vercel** depuis la branche `main` (Framework Preset : `Other`, sans commande de build). Chaque `git push` sur `main` met le site en ligne automatiquement.
 
