@@ -7,9 +7,10 @@ backend:
   branch: main
   commit_messages:
     update: "content: mise à jour depuis le back-office"
-  # Sur Vercel ou GitHub Pages, GitHub a besoin d'un fournisseur OAuth :
-  # décommentez la ligne suivante après avoir configuré un site Netlify (voir README).
-  # base_url: https://api.netlify.com
+  # La connexion GitHub passe par le fournisseur OAuth gratuit de Netlify (voir README, section 4).
+  # Si le site est hébergé ailleurs que sur Netlify (Vercel, GitHub Pages), décommentez
+  # la ligne suivante avec le domaine du site Netlify qui porte ce fournisseur OAuth :
+  # site_domain: votre-site.netlify.app
 
 # Permet de tester le CMS en local, sans GitHub : `npx decap-server` puis /admin/
 local_backend: true

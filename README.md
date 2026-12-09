@@ -11,6 +11,11 @@ Portfolio one-page en **HTML / CSS / JavaScript vanilla** (sans framework), insp
 ```text
 .
 ├── index.html               # Structure one-page (7 scènes collantes + modale briefing)
+├── package.json             # Scripts npm (aucune dépendance) : npm run admin, npm run dev
+├── admin/
+│   ├── local.html           # Back-office local (+ local.css, local.js)
+│   ├── index.html           # Back-office en ligne (Decap CMS)
+│   └── config.yml           # Configuration de Decap CMS
 ├── css/
 │   └── style.css            # Esthétique Vice City, dégradés, roue des compétences, responsive
 ├── js/
@@ -20,6 +25,7 @@ Portfolio one-page en **HTML / CSS / JavaScript vanilla** (sans framework), insp
 │   ├── content.json         # Tous les textes, compétences, missions et liens (modifiable sans code)
 │   └── frames.json          # Nombre d'images par scène (écrit par le script d'extraction)
 ├── scripts/
+│   ├── admin-server.mjs     # Serveur local : site + enregistrement de content.json
 │   ├── extract-frames.sh    # Extraction ffmpeg (macOS, Linux, Git Bash)
 │   └── extract-frames.ps1   # Extraction ffmpeg (Windows PowerShell)
 ├── frames/                  # Images extraites : frames/<scene>/0001.webp et frames/<scene>/mobile/
@@ -78,17 +84,59 @@ Pour ajouter ou remplacer une scène : déposez la vidéo dans `./videos/` avec 
 
 ## 3. Tester en local
 
-Lancez un serveur HTTP statique à la racine du projet :
+Le site doit être servi en HTTP (ouvrir `index.html` directement bloque le chargement des fichiers JSON).
+À la racine du projet :
 
 ```bash
-npx serve .
+npm run dev        # → http://localhost:4000 (aucune installation nécessaire)
 ```
 
-Ouvrez ensuite l'URL affichée dans le terminal (par exemple `http://localhost:3000`).
+Ou avec n'importe quel serveur statique : `npx serve .` (`http://localhost:3000`).
 
 ---
 
-## 4. Déployer sur Vercel (ou GitHub Pages)
+## 4. Back-office : modifier le profil et les projets
+
+Tout le contenu se trouve dans `data/content.json`. Deux interfaces permettent de le modifier sans toucher au code.
+
+### Back-office local (sur votre PC)
+
+```bash
+npm run admin      # ouvre http://localhost:4000/admin/local.html
+```
+
+- Onglets **Profil**, **Projets**, **Compétences**, **Parcours**, **Contact** et **Textes du site**.
+- Ajouter, dupliquer, réordonner (↑ ↓) ou supprimer un élément ; les identifiants sont générés automatiquement à partir du titre.
+- **Enregistrer** (ou `Ctrl+S`) réécrit `data/content.json`. La version précédente est conservée dans `data/content.backup.json` (non versionnée).
+- **Voir le site ↗** ouvre le portfolio : rechargez-le pour voir vos modifications.
+- Pour mettre le site en ligne à jour :
+  ```bash
+  git add data/content.json
+  git commit -m "content: ajout du projet X"
+  git push
+  ```
+
+Le serveur n'écoute que sur votre machine (`127.0.0.1`). Ouverte sans lui (par exemple sur le site en ligne), la page `admin/local.html` passe en lecture seule. Le bouton **Télécharger** permet alors de récupérer le fichier modifié.
+
+### Back-office en ligne (Decap CMS, depuis n'importe où)
+
+`/admin/` affiche [Decap CMS](https://decapcms.org/). On s'y connecte avec GitHub et chaque enregistrement crée un commit, ce qui redéploie le site automatiquement. Mise en place (une seule fois) :
+
+1. **Publier le dépôt sur GitHub**, puis renseigner `repo: compte/depot` (et la branche de production) dans [`admin/config.yml`](admin/config.yml).
+2. **Créer une application OAuth GitHub** : GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App*
+   - *Homepage URL* : l'adresse du site
+   - *Authorization callback URL* : `https://api.netlify.com/auth/done`
+3. **Activer le fournisseur OAuth sur Netlify** (gratuit) : créez un site Netlify relié au dépôt, puis *Site configuration* → *Access & security* → *OAuth* → *Install provider* → **GitHub**, avec le *Client ID* et le *Client Secret* de l'étape 2.
+4. **Si le site est hébergé sur Vercel ou GitHub Pages** (et non sur Netlify), décommentez `site_domain: votre-site.netlify.app` dans `admin/config.yml` avec le domaine du site Netlify de l'étape 3.
+5. Ouvrez `https://votre-site/admin/`, puis cliquez sur **Se connecter avec GitHub**.
+
+Pour essayer Decap CMS en local sans GitHub : lancez `npx decap-server` dans un terminal et `npm run dev` dans un autre, puis ouvrez `http://localhost:4000/admin/`.
+
+> Decap CMS réécrit `content.json` avec sa propre mise en forme. Le premier enregistrement depuis `/admin/` peut donc produire un diff plus large que la modification elle-même. Le contenu, lui, reste identique.
+
+---
+
+## 5. Déployer sur Vercel (ou GitHub Pages)
 
 ### Sur Vercel
 1. Poussez le dépôt sur GitHub (ou utilisez la CLI Vercel).
@@ -114,7 +162,7 @@ Ouvrez ensuite l'URL affichée dans le terminal (par exemple `http://localhost:3
 
 ## Personnalisation rapide
 
-Modifiez uniquement [`data/content.json`](data/content.json) pour mettre à jour :
+Modifiez uniquement [`data/content.json`](data/content.json), à la main ou via le back-office (section 4), pour mettre à jour :
 - Les textes de présentation (`about`)
 - Les catégories et niveaux de l'arsenal (`skills`)
 - Les projets, étoiles de difficulté et liens GitHub (`missions`)
