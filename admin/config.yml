@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: VOTRE-COMPTE-GITHUB/VOTRE-DEPOT # ← à remplacer après avoir publié le dépôt
+  repo: nihadchliyah/Portfolio
   branch: main
   commit_messages:
     update: "content: mise à jour depuis le back-office"
