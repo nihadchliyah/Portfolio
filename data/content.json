@@ -49,67 +49,74 @@
       "instruction": "Sélectionne une catégorie dans la roue pour inspecter l'équipement.",
       "categories": [
         {
+          "id": "power-platform",
+          "name": "Power Platform",
+          "shortName": "POWER",
+          "code": "CAT-01",
+          "description": "Mon quotidien à la SNCF : applications métier, automatisation de processus, tableaux de bord et solutions SharePoint pour les équipes.",
+          "items": [
+            { "name": "Power Apps", "level": 88 },
+            { "name": "Power Automate", "level": 88 },
+            { "name": "Power BI", "level": 85 },
+            { "name": "SharePoint", "level": 85 },
+            { "name": "Dataverse", "level": 82 },
+            { "name": "Excel", "level": 90 }
+          ]
+        },
+        {
           "id": "languages",
           "name": "Langages",
           "shortName": "CODE",
-          "code": "CAT-01",
-          "description": "Maîtrise polyvalente du front-end dynamique aux systèmes typés et scripts d'automatisation.",
+          "code": "CAT-02",
+          "description": "Du front-end dynamique aux langages typés et aux scripts d’automatisation.",
           "items": [
             { "name": "JavaScript", "level": 92 },
             { "name": "TypeScript", "level": 86 },
             { "name": "PHP", "level": 85 },
-            { "name": "Python", "level": 84 },
             { "name": "Java", "level": 78 },
             { "name": "C#", "level": 76 },
+            { "name": "Python", "level": 84 },
+            { "name": "SQL", "level": 90 },
             { "name": "HTML5", "level": 95 },
             { "name": "CSS3", "level": 92 }
           ]
         },
         {
-          "id": "backend",
-          "name": "Backend",
-          "shortName": "BACK",
-          "code": "CAT-02",
-          "description": "Conception d'API robustes, architectures MVC, services d'entreprise et plateformes web.",
-          "items": [
-            { "name": "Node.js", "level": 88 },
-            { "name": "Laravel", "level": 86 },
-            { "name": "Spring Boot", "level": 76 },
-            { "name": "ASP.NET", "level": 75 },
-            { "name": "WordPress", "level": 82 }
-          ]
-        },
-        {
-          "id": "databases",
-          "name": "Bases de données",
-          "shortName": "DATA",
+          "id": "frameworks-data",
+          "name": "Frameworks & données",
+          "shortName": "STACK",
           "code": "CAT-03",
-          "description": "Modélisation relationnelle, requêtage avancé, bases NoSQL et écosystème Dataverse.",
+          "description": "API, applications web et bases de données relationnelles ou NoSQL.",
           "items": [
-            { "name": "SQL", "level": 90 },
+            { "name": "Laravel", "level": 86 },
+            { "name": "Node.js", "level": 88 },
+            { "name": "Spring Boot", "level": 76 },
+            { "name": "FastAPI", "level": 70 },
+            { "name": "React", "level": 72 },
+            { "name": "Tailwind CSS", "level": 78 },
+            { "name": "ASP.NET", "level": 75 },
             { "name": "MySQL", "level": 88 },
-            { "name": "SQL Server", "level": 82 },
             { "name": "PostgreSQL", "level": 84 },
-            { "name": "MongoDB", "level": 80 },
-            { "name": "Dataverse", "level": 82 }
+            { "name": "SQL Server", "level": 82 },
+            { "name": "MongoDB", "level": 80 }
           ]
         },
         {
-          "id": "tools",
-          "name": "Outils",
+          "id": "devops-methods",
+          "name": "DevOps & méthodes",
           "shortName": "OPS",
           "code": "CAT-04",
-          "description": "Automatisation, BI, Power Platform, modélisation et pilotage agile en entreprise.",
+          "description": "Versionnement, intégration continue, conteneurs, et gestion de projet agile du besoin au déploiement.",
           "items": [
-            { "name": "Git", "level": 90 },
-            { "name": "GitHub", "level": 90 },
+            { "name": "Git / GitHub", "level": 90 },
+            { "name": "GitHub Actions (CI/CD)", "level": 78 },
+            { "name": "Docker", "level": 75 },
+            { "name": "Linux", "level": 78 },
             { "name": "Ansible", "level": 75 },
-            { "name": "Power BI", "level": 84 },
-            { "name": "Power Apps", "level": 85 },
-            { "name": "Power Automate", "level": 85 },
-            { "name": "Excel", "level": 90 },
-            { "name": "UML", "level": 84 },
-            { "name": "Agile", "level": 88 }
+            { "name": "Jira", "level": 82 },
+            { "name": "Agile / Scrum", "level": 88 },
+            { "name": "UML / Merise", "level": 84 },
+            { "name": "Spécifications fonctionnelles", "level": 85 }
           ]
         }
       ],
@@ -191,8 +198,8 @@
       "title": "PARCOURS",
       "subtitle": "STATS DU PERSONNAGE",
       "stats": [
-        { "value": 4, "suffix": "+", "label": "Langages & frameworks majeurs" },
-        { "value": 28, "suffix": "", "label": "Compétences à l'arsenal" },
+        { "value": 9, "suffix": "", "label": "Langages pratiqués" },
+        { "value": 35, "suffix": "", "label": "Compétences à l’arsenal" },
         { "value": 6, "suffix": "", "label": "Niveau RNCP visé (Bac+4)" },
         { "value": 100, "suffix": "%", "label": "Engagement terrain & code" }
       ],
