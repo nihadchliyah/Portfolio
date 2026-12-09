@@ -131,23 +131,89 @@
       "modalCloseLabel": "FERMER LE BRIEFING",
       "items": [
         {
-          "id": "snake-genetic-ai",
+          "id": "sinistreflow",
           "code": "OPÉRATION 01",
+          "title": "SinistreFlow",
+          "stack": "Node.js • Express • PostgreSQL • Docker • GitHub Actions",
+          "difficulty": 5,
+          "summary": "Reprise DevOps d’une application de déclaration de sinistres : tests, CI/CD, Docker et supervision.",
+          "briefing": "Projet DevOps réalisé seule en 4 jours, en simulant un workflow d’équipe avec deux comptes GitHub. J’ai repris SinistreFlow, l’application de déclaration de sinistres d’une mutuelle fictive (Node.js/Express, PostgreSQL), livrée sans tests, sans CI et sans supervision.",
+          "objectives": [
+            "Corriger 22 tickets de support, avec un commit par ticket",
+            "Écrire des tests unitaires, d’intégration et End-to-End",
+            "Mettre en place l’intégration continue avec GitHub Actions",
+            "Conteneuriser avec Docker et déployer sur une VM Linux avec la base de production existante",
+            "Garder la compatibilité avec le connecteur d’un partenaire externe, sans modifier son code",
+            "Superviser l’application : métriques, tableau de bord et alertes"
+          ],
+          "github": ""
+        },
+        {
+          "id": "geoscan",
+          "code": "OPÉRATION 02",
+          "title": "GeoScan",
+          "stack": "Laravel • PHP • OpenStreetMap • Files d’attente",
+          "difficulty": 4,
+          "summary": "Outil OSINT en Laravel qui archive les recherches et géolocalise les hôtes sur une carte.",
+          "briefing": "Outil OSINT en Laravel qui archive des recherches et géolocalise les hôtes sur une carte OpenStreetMap, avec des files d’attente pour les traitements en arrière-plan et des tests automatisés.",
+          "objectives": [
+            "Archiver et consulter l’historique des recherches",
+            "Géolocaliser les hôtes et les afficher sur une carte OpenStreetMap",
+            "Traiter les analyses en arrière-plan avec les files d’attente Laravel",
+            "Couvrir le code avec des tests automatisés"
+          ],
+          "github": "https://github.com/nihadchliyah/GeoScan"
+        },
+        {
+          "id": "station-iot-dangers",
+          "code": "OPÉRATION 03",
+          "title": "Station IoT anti-dangers",
+          "stack": "Raspberry Pi 5 • Python • FastAPI • React • TypeScript • Tailwind",
+          "difficulty": 4,
+          "summary": "Hackathon en équipe : une station Raspberry Pi qui surveille en temps réel les risques météo.",
+          "briefing": "Hackathon en équipe : une station sur Raspberry Pi 5 qui surveille en temps réel les risques météo (vent, inondations, feux de forêt, canicule) via une API, avec un capteur de température et une alerte par LED RGB.",
+          "objectives": [
+            "Récupérer les alertes météo en temps réel via une API",
+            "Lire un capteur de température et piloter une LED RGB d’alerte",
+            "Développer le back-end en Python avec FastAPI",
+            "Construire le front-end en React, TypeScript et Tailwind"
+          ],
+          "github": "https://github.com/LacombeTr/Projet-Raspberry-IT"
+        },
+        {
+          "id": "Lyon_Local_food",
+          "code": "OPÉRATION 04",
+          "title": "Lyon Local Food",
+          "stack": "Scrum • Jira • API • JavaScript",
+          "difficulty": 3,
+          "summary": "Projet fil rouge mené de bout en bout, du besoin au MVP, en méthode Scrum.",
+          "briefing": "Projet fil rouge mené de bout en bout autour de l’alimentation locale à Lyon : reformulation du besoin, spécifications fonctionnelles et techniques, user stories dans Jira, définition du MVP, analyse des risques et chiffrage, puis développement d’une API et d’un front-end.",
+          "objectives": [
+            "Reformuler le besoin et rédiger les spécifications fonctionnelles et techniques",
+            "Écrire les user stories dans Jira et définir le MVP",
+            "Analyser les risques et chiffrer le projet",
+            "Développer l’API et le front-end en méthode Scrum"
+          ],
+          "github": "https://github.com/nihadchliyah/Lyon_Local_food"
+        },
+        {
+          "id": "snake-genetic-ai",
+          "code": "OPÉRATION 05",
           "title": "snake-genetic-ai",
           "stack": "JavaScript • Réseau de neurones • Algorithme génétique",
           "difficulty": 5,
-          "summary": "Snake joué par une IA, réseau de neurones entraîné par algorithme génétique (JavaScript).",
-          "briefing": "Simulation autonome où chaque génération d'agents apprend à survivre et optimiser sa trajectoire sans supervision humaine. Implémentation d'un perceptron multicouche, sélection naturelle, croisement et mutation en JavaScript pur sur Canvas.",
+          "summary": "Une IA qui apprend à jouer au Snake : réseau de neurones entraîné par algorithme génétique.",
+          "briefing": "IA qui apprend à jouer au Snake grâce à un réseau de neurones (64 → 32 → 4) entraîné par algorithme génétique, avec une visualisation en temps réel du réseau et de ce que « voit » l’IA. Réalisé à partir d’une base fournie en cours, avec une refonte complète de l’IA, de l’interface et de l’architecture du code.",
           "objectives": [
-            "Coder un réseau de neurones feed-forward from scratch en JS",
-            "Mettre en place sélection, crossover et mutation génétique",
-            "Visualiser en temps réel les générations et scores sur Canvas"
+            "Refondre le réseau de neurones (64 → 32 → 4) et l’algorithme génétique",
+            "Visualiser en temps réel le réseau et ce que « voit » l’IA",
+            "Réorganiser l’interface et l’architecture du code en JavaScript et Canvas"
           ],
           "github": "https://github.com/nihadchliyah/snake-genetic-ai"
         },
         {
           "id": "TaskFlow-Laravel",
-          "code": "OPÉRATION 02",
+          "code": "OPÉRATION 06",
           "title": "TaskFlow-Laravel",
           "stack": "Laravel • PHP • MySQL • Blade",
           "difficulty": 4,
@@ -162,7 +228,7 @@
         },
         {
           "id": "mediatheque-api",
-          "code": "OPÉRATION 03",
+          "code": "OPÉRATION 07",
           "title": "mediatheque-api",
           "stack": "TypeScript • Node.js • REST API",
           "difficulty": 4,
@@ -174,21 +240,6 @@
             "Structurer la logique métier et la persistance"
           ],
           "github": "https://github.com/nihadchliyah/mediatheque-api"
-        },
-        {
-          "id": "Lyon_Local_food",
-          "code": "OPÉRATION 04",
-          "title": "Lyon_Local_food",
-          "stack": "JavaScript • HTML5 • CSS3 • Web App",
-          "difficulty": 3,
-          "summary": "Application web sur l'alimentation locale à Lyon (JavaScript).",
-          "briefing": "Plateforme mettant en lumière les circuits courts, producteurs locaux et bonnes adresses alimentaires à Lyon. Expérience utilisateur interactive pensée pour découvrir facilement les initiatives locales.",
-          "objectives": [
-            "Valoriser les acteurs locaux lyonnais via une interface claire",
-            "Implémenter la recherche et le filtrage dynamique en JS vanilla",
-            "Assurer une navigation responsive mobile et desktop"
-          ],
-          "github": "https://github.com/nihadchliyah/Lyon_Local_food"
         }
       ],
       "atmosphere": "dusk"
